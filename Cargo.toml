@@ -21,12 +21,15 @@ instant-acme = { version = "0.8", default-features = false, features = ["hyper-r
 log = "0.4"
 mimalloc = "0.1"
 pingora = { version = "0.9", features = ["proxy", "rustls"] }
-rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.11"
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "net", "io-util"] }
 x509-parser = "0.18"
+
+[dev-dependencies]
+rcgen = "0.14"
 
 [features]
 # Counts allocations per request for benchmarks; see bench/run.sh.

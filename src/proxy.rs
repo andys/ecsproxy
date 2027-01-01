@@ -19,7 +19,7 @@ use crate::backend::{Lease, Table, normalize};
 pub const MAX_RETRIES: u32 = 10;
 const CONNECT_TIMEOUT: Duration = Duration::from_secs(5);
 /// How long a kept-alive backend connection may sit idle in the pool before it is closed.
-const IDLE_TIMEOUT: Duration = Duration::from_secs(1);
+const IDLE_TIMEOUT: Duration = Duration::from_secs(2);
 const CHALLENGE_PATH: &str = "/.well-known/acme-challenge/";
 
 const X_FORWARDED_PROTO: &str = "X-Forwarded-Proto";

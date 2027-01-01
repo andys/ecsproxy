@@ -6,7 +6,9 @@ Let's Encrypt certificates.
 
 ## Features
 
-- HTTPS with SNI and ALPN, HTTP/1.1 and HTTP/2; plain HTTP on port 80, optionally redirected to HTTPS.
+- HTTPS with SNI and ALPN, HTTP/1.1 and HTTP/2. TLS 1.3 only, with post-quantum key exchange
+  (X25519MLKEM768, SecP256r1MLKEM768) for clients that prefer it.
+- Plain HTTP on port 80, optionally redirected to HTTPS.
 - Polls the ECS cluster every 5 seconds and groups containers into target groups by docker label.
 - Skips containers that fail their ECS health check or the optional `proxy-healthcheck` probe.
 - New backends wait out a warmup period before they receive traffic.

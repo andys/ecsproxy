@@ -100,7 +100,8 @@ fn main() -> Result<()> {
     let args = Args::parse();
     #[cfg(feature = "count-allocs")]
     count::report();
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    // Before anything else uses TLS: Pingora would otherwise install its own provider.
+    let _ = tls::crypto_provider().install_default();
 
     let aws = tokio::runtime::Builder::new_current_thread()
         .enable_all()
